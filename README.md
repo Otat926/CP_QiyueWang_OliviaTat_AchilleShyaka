@@ -1,6 +1,6 @@
 # Project Title
 
-Write a 1-2 sentences that quickly and clearly convey what your repo is for.
+This repo contains our different analysis on data from the open crime webpage. We will be analyzing crime data specifically in the USA in our only unique ways.
 
 ## Overview
 
