@@ -1,10 +1,10 @@
 ---
-title: "Your Title"
+title: "Analyzing U.S Crime Trends and Patterns"
 subtitle: "A Work-in-Progress Presentation"
 authors:
-  - "Author 1"
-  - "Author 2"
-  - "Author 3"
+  - "Achille Shyaka"
+  - "Olivia Tat"
+  - "Qiyue Wang"
 format: 
   revealjs:
     embed-resources: true
@@ -49,9 +49,9 @@ ggplot(
 You may have additional insights but don't go crazy. Remember you only have ~5 minutes.
 
 ## Current Challenge
-
-Describe a current challenge you're wrestling with and would like to hear some ideas from your peers about how to tackle.
+**Some of our datasets have missing Data**
+One of our datasets which observe national crime statistics is missing  data from the years 2017-2020. This makes it harder to compare data over time since data over the years isn't continuous. This can lead to misleading observations  because of these missing years.
 
 ## References
 
-This is where you can put reference information for where you got your data. You do not need to spend any of your presentation time on this slide. If you cited any other published work in your presentation, include those references here as well.
+- "National Trends." *OpenCrime*, https://wwww.opencrime.us/downloads. Accessed 6 Dec. 2026.

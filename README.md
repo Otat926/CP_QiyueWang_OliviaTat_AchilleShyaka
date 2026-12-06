@@ -1,6 +1,6 @@
 # Project Title
 
-This repo contains our different analysis on data from the open crime webpage. We will be analyzing crime data specifically in the USA in our only unique ways.
+This repo contains our different analysis on data from the open crime webpage. We will be analyzing crime data specifically in the USA in our only unique ways to show what different elements have led to the increase in crime in the US.
 
 ## Overview
 
