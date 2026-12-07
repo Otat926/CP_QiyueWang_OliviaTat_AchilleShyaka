@@ -31,25 +31,33 @@ How have the crime patterns in the USA shifted over time and do specific types o
 
 Give an insight your group has developed about the data and context as a result of your work.
 
-Here is an example of a plot on the slide.
+Here are the line graphs of each crime over time.
 ```{r}
-#| label: fig-test
-#| fig-cap: "Example Plot"
-#| fig-alt: !expr get_alt_text(get_last_plot())
-
+library(jsonlite)
 library(ggplot2)
-data(diamonds)
-ggplot(
-  data = diamonds,
-  mapping = aes(x = clarity, y = price)
-) +
-  geom_boxplot() +
-  labs(
-    x = "Clarity",
-    y = "Price (USD)",
-    alt = "Side-by-side box plots of diamond price by clarity classification."
-  ) +
-  theme_bw()
+library(tidyr)
+library(dplyr)
+trends <- fromJSON("national-trends.json")
+View(trends)
+
+crime_cols <- c("homicide", "rape", "robbery", "aggravatedAssault",
+                "burglary", "larceny", "motorVehicleTheft")
+
+trends_long <- trends |>
+  select(year, all_of(crime_cols)) |>
+  pivot_longer(cols = all_of(crime_cols),
+               names_to = "crime",
+               values_to = "count")
+
+ggplot(trends_long,
+aes(x = year, y = count)) +
+  geom_line(color = "blue", linewidth = 1) +
+  facet_wrap(~ crime, scales = "free_y") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "National Crime Trends by Type",
+       x = "Year",
+       y = "Number of offenses") +
+  theme_minimal()
 
 ```
 
