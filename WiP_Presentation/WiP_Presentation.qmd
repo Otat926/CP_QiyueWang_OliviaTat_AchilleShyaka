@@ -16,7 +16,16 @@ format:
 
 ## Context
 
-Provide some information about your context and data here.
+** Analysis on U.S. Crime Patterns and Trends**
+
+- Exploring crime trends throughout United States history.
+- Diving in to the different types of crimes (violent crimes, homicides, property crimes).
+- Analzying crime statistics such as crime counts, crime rates, population.
+- We use the homiced datasets and the National Trends datasets from the open crime webpage.
+
+**Research Question:**
+
+How have the crime patterns in the USA shifted over time and do specific types of crimes have a trend
 
 ## An Insight
 
@@ -50,7 +59,7 @@ You may have additional insights but don't go crazy. Remember you only have ~5 m
 
 ## Current Challenge
 **Some of our datasets have missing Data**
-One of our datasets which observe national crime statistics is missing  data from the years 2017-2020. This makes it harder to compare data over time since data over the years isn't continuous. This can lead to misleading observations  because of these missing years.
+One  example is one of our datasets which observes national crime statistics is missing  data from the years 2017-2020. This makes it harder to compare data over time since data over the years isn't continuous. This can lead to misleading observations  because of these missing years.
 
 ## References
 
