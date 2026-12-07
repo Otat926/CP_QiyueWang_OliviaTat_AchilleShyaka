@@ -16,7 +16,7 @@ format:
 
 ## Context
 
-** Analysis on U.S. Crime Patterns and Trends**
+**Analysis on U.S. Crime Patterns and Trends**
 
 - Exploring crime trends throughout United States history.
 - Diving in to the different types of crimes (violent crimes, homicides, property crimes).
