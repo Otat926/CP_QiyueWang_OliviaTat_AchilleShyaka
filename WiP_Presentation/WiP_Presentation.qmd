@@ -38,7 +38,7 @@ How have the crime patterns in the USA shifted over time and do specific types o
 
 ## An Insight
 
-The graphs below show national counts of seven different crime types from 1979 to 2025. Across that time, most crimes peaked around 1990s and has fallen substantially since, except homicide and rape cases. While there is minor fluctuations when looking at the trends of all the other crimes, there is a downward trend when looking at the offences over time. There are minor jumps with aggrevated assult and motor vehicle theft post 2020, they are not nearly as significant of peaks when looking at homicide and rape cases. There is a major spike in homicide cases in the 2020s, and they drop quite significantly as well. Rape cases seems to be on a rise over time. While there was a decline in the 1990s, there is a surge of cases post 2010s. 
+The graphs below show national counts of seven different crime types from 1979 to 2025. Across that time, most crimes peaked around 1990s and has fallen substantially since, except homicide and rape cases. While there is minor fluctuations when looking at the trends of all the other crimes, there is a downward trend when looking at the offences over time. There is a major spike in homicide cases in the 2020s, and they drop quite significantly as well. Rape cases seems to be on a rise over time. While there was a decline in the 1990s, there is a surge of cases post 2010s. 
 
 
 
