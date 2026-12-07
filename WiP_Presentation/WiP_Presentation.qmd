@@ -2,9 +2,9 @@
 title: "Analyzing U.S Crime Trends and Patterns"
 subtitle: "A Work-in-Progress Presentation"
 authors:
-  - "Achille Shyaka"
-  - "Olivia Tat"
   - "Qiyue Wang"
+  - "Olivia Tat"
+  - "Achille Shyaka"
 format: 
   revealjs:
     embed-resources: true
@@ -16,16 +16,25 @@ format:
 
 ## Context
 
-**Analysis on U.S. Crime Patterns and Trends**
+**Research Motivation:**
 
-- Exploring crime trends throughout United States history.
-- Diving in to the different types of crimes (violent crimes, homicides, property crimes).
-- Analzying crime statistics such as crime counts, crime rates, population.
-- We use the homiced datasets and the National Trends datasets from the open crime webpage.
+- Our group members are interested in studying the historical fluctuations of crime rates and whether different types of crimes have different trends.
+- Crime statistics are publicly available, easy to access, rich in content, and relatively reliable in source.
+
 
 **Research Question:**
 
-How have the crime patterns in the USA shifted over time and do specific types of crimes have a trend
+How have the crime patterns in the USA shifted over time and do specific types of crimes have a trend?
+
+## Context
+
+**Data Overview:**
+
+- National Trends (1979–2024): U.S. crime counts, crime rates, population, and historical trends.
+- Crime Type (1979-2024): the number of historical cases and crime rates for each of the 9 types of crimes.
+- Homicide Data (2020–2024): Weapon types, victim demographics, crime circumstances, and victim-offender relationships.
+- The three datasets we used were all downloaded from the OpenCrime webpage, and the original data on OpenCrime comes from the FBI Crime Data Explorer.
+
 
 ## An Insight
 
