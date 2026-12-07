@@ -68,7 +68,7 @@ aes(x = year, y = count)) +
   facet_wrap(~ crime, scales = "free_y") +
   scale_y_continuous(labels = scales::comma) +
   labs(title = "National Crime Trends by Type",
-       x = "Year",
+       x = "Year from 1979-2024",
        y = "Number of offenses") +
   theme_minimal()
 
