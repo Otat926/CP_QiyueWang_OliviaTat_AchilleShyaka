@@ -40,25 +40,33 @@ How have the crime patterns in the USA shifted over time and do specific types o
 
 The graphs below show national counts of seven different crime types from 1979 to 2025. Across that time, most crimes peaked around 1990s and has fallen substantially since, except homicide and rape cases. While there is minor fluctuations when looking at the trends of all the other crimes, there is a downward trend when looking at the offences over time. There are minor jumps with aggrevated assult and motor vehicle theft post 2020, they are not nearly as significant of peaks when looking at homicide and rape cases. There is a major spike in homicide cases in the 2020s, and they drop quite significantly as well. Rape cases seems to be on a rise over time. While there was a decline in the 1990s, there is a surge of cases post 2010s. 
 
-Here is an example of a plot on the slide.
+Here are the line graphs of each crime over time.
 ```{r}
-#| label: fig-test
-#| fig-cap: "Example Plot"
-#| fig-alt: !expr get_alt_text(get_last_plot())
-
+library(jsonlite)
 library(ggplot2)
-data(diamonds)
-ggplot(
-  data = diamonds,
-  mapping = aes(x = clarity, y = price)
-) +
-  geom_boxplot() +
-  labs(
-    x = "Clarity",
-    y = "Price (USD)",
-    alt = "Side-by-side box plots of diamond price by clarity classification."
-  ) +
-  theme_bw()
+library(tidyr)
+library(dplyr)
+trends <- fromJSON("national-trends.json")
+View(trends)
+
+crime_cols <- c("homicide", "rape", "robbery", "aggravatedAssault",
+                "burglary", "larceny", "motorVehicleTheft")
+
+trends_long <- trends |>
+  select(year, all_of(crime_cols)) |>
+  pivot_longer(cols = all_of(crime_cols),
+               names_to = "crime",
+               values_to = "count")
+
+ggplot(trends_long,
+aes(x = year, y = count)) +
+  geom_line(color = "blue", linewidth = 1) +
+  facet_wrap(~ crime, scales = "free_y") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "National Crime Trends by Type",
+       x = "Year",
+       y = "Number of offenses") +
+  theme_minimal()
 
 ```
 
