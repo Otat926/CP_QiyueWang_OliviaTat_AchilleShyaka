@@ -4,7 +4,7 @@ This repo contains our different analysis on data from the open crime webpage. W
 
 ## Overview
 
-Expand on those introductory sentences with a brief but informative description of your project's purpose and goals. This section should help visitors decide whether they should dig deeper into your repo/project.
+Our project looks at crimes over time in the US. We will be looking at rape, aggravated assault, homicide, larceny, motor vehicle deaths, robbery, and burglary. 
 
 ### Interesting Insight (Optional)
 
@@ -16,6 +16,8 @@ Be sure to list where you got any data used within the project. Be sure to ackno
 
 ## Current Plan
 
+We hope to see how the trends of crimes change over time in that nation. 
+
 Provide some information about what you intend to do with the project. You can additionally refer the visitor to your detailed plan document.
 
 ## Repo Structure
@@ -25,4 +27,11 @@ Use this section to explain the structure of your repo. This should help visitor
 
 ## Authors
 
-Give information about who are the authors of the project and how people can get in touch if they have questions.
+Olivia T.
+-Email: oct5030@psu.edu
+
+Qiyue W.
+-Email: 
+
+Achille S.
+-Email: 
