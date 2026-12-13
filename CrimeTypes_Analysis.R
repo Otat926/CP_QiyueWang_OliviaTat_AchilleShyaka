@@ -3,6 +3,8 @@
 # Reviewer: Pending
 # Group Style Guide: Pending
 
+# Part 1: Data Tidying and Cleaning ----
+
 # Step 1: Load Packages ----
 library(tidyverse)
 library(jsonlite)
@@ -73,3 +75,62 @@ crimeTypesList <- sapply(
 # Each crime type contains 42 annual records.
 # Records from 2017 to 2020 are unavailable in the dataset.
 # No additional cleaning is needed for the available records.
+  
+
+# Part 2: Exploratory Data Analysis ----
+  
+# Step 1: Prepare the Analysis Data ----
+# Exclude aggregate crime categories to compare specific crime types.
+  crimeTypesAnalysis <- crimeTypesTidy |>
+    filter(crime_type != "Violent Crime" &
+             crime_type != "Property Crime")
+  
+# Verify the dimensions and the number of records for each crime type.
+  dim(crimeTypesAnalysis)
+  
+  crimeTypesAnalysis |>
+    count(crime_type)
+  
+# Step 2: Create a Descriptive Statistics Table ----
+# Calculate descriptive statistics of annual crime rates by crime type.
+  crimeTypesStats <- crimeTypesAnalysis |>
+    group_by(crime_type) |>
+    summarize(
+      N = n(),
+      Min = min(rate),
+      Q1 = quantile(rate, probs = 0.25),
+      Median = median(rate),
+      Q3 = quantile(rate, probs = 0.75),
+      Max = max(rate),
+      Mean = mean(rate),
+      SD = sd(rate)
+    )
+  
+# Verify the dimensions of the descriptive statistics table.
+  dim(crimeTypesStats)
+
+# Display the descriptive statistics in a professional table.
+  crimeTypesStats |>
+    kable(
+      digits = 2,
+      caption = "Descriptive statistics of annual U.S. crime rates
+    by crime type (1979-2024)."
+    )
+  
+# Step 3: Create a Boxplot ----
+# Compare the distributions of annual crime rates across crime types.
+  ggplot(
+    data = crimeTypesAnalysis,
+    mapping = aes(x = rate, y = crime_type)
+  ) +
+    geom_boxplot() +
+    labs(
+      title = "Distribution of U.S. Crime Rates by Crime Type",
+      x = "Crime Rate (per 100,000 people)",
+      y = "Crime Type"
+    ) 
+  
+# Use a common scale to compare crime rates across crime types.
+# Use horizontal boxplots to avoid overlapping crime type labels.
+# Smaller distributions can be examined using the statistics table. 
+  
