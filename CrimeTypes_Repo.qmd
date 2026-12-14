@@ -180,6 +180,8 @@ Our analysis uses the Exploratory Data Analysis (EDA) paradigm because we want t
 
 For our coding paradigm we mainly use the Tidyverse approach which allows us to take our code and put it into different steps using pipes which makes the code much more readable and easy to follow. We also use some Base R functions for organizing and checking the data, and the jsonlite package for importing the JSON file.
 
+\newpage
+
 ## Exploratory Data Analysis
 
 ### Descriptive Statistics
@@ -238,6 +240,7 @@ I created a horizontal boxplot to compare the distributions of crime rates acros
 #| fig-alt: "Seven horizontal boxplots comparing annual crime rates. Larceny-Theft has the highest median and widest interquartile range, followed by Burglary. Rape and Murder have much lower rates."
 #| fig-width: 9
 #| fig-height: 5.5
+#| fig-pos: "H"
 #| echo: false
 
 # Lead Author: Qiyue Wang
@@ -259,6 +262,7 @@ ggplot(
   )
 ```
 
+The horizontal positions of the boxes show differences in crime rates, while the lengths of the boxes show differences in the interquartile ranges.
 
 As shown in @fig-crime-boxplot, Larceny-Theft has the highest median crime rate and the widest interquartile range, followed by Burglary. This is consistent with the results from @tbl-crime-stats.
 
@@ -286,13 +290,6 @@ I do not use GenAI in my part.
 
 ## Code Appendix
 
-```{r}
-#| label: code-appendix
-#| ref.label: all_labels()
-#| echo: true
-#| eval: false
-
-# Lead Author: Qiyue Wang
-# Reviewer: Pending
+```{r, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
 ```
 
