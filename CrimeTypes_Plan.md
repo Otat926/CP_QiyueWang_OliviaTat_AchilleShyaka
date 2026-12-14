@@ -1,4 +1,4 @@
-# CrimeType Plan, v1.0
+# CrimeType Plan, v1.1
 
 Author: Qiyue Wang
 
@@ -18,7 +18,7 @@ SG3: Produce a tidy data frame with 378 rows and 4 columns.
 
 **Verbs:** loading, reading, viewing, checking, piping/composition, selecting, extracting, combining, mutating, renaming, counting.
 
-**Functions and Operators:** library, fromJSON, <-, View, str, |>, select, sapply, function, bind_rows, mutate, rename, dim, summary, is.na, sum, count.
+**Functions and Operators:** library, fromJSON, <-, View, str, |>, select, sapply, function, bind_rows, mutate, rename, dim, summary, is.na, sum, count, filter, $, [], [[]], :, >, =.
 
 ### Steps
 
@@ -40,7 +40,7 @@ SG3: Produce a tidy data frame with 378 rows and 4 columns.
 5. Coding
    a. Load the required packages.
    b. Import the Crime Types data into R.
-   c. Check the data import using View and str.
+   c. Check the data import using View, str, and dim. And remove View from the QMD file to avoid rendering issues.
    d. Select name and nationalHistory.
    e. Extract the historical records for each crime type.
    f. Combine the historical records into one data frame while retaining the corresponding crime type.
@@ -69,7 +69,7 @@ SG4: Interpret the results of the exploratory data analysis.
 
 **Verbs:** filtering, checking, grouping, counting, summarizing, displaying, plotting, labeling, piping/composition.
 
-**Functions and Operators:** library, <-, |>, filter, !=, &, dim, count, group_by, summarize, n, min, quantile, median, max, mean, sd, kable, ggplot, aes, geom_boxplot, labs, theme.
+**Functions and Operators:** library, <-, |>, filter, !=, &, dim, count, group_by, summarize, n, min, quantile, median, max, mean, sd, kable, ggplot, aes, geom_boxplot, labs, nrow, ncol, round, $, [], ==.
 
 ### Steps
 
@@ -92,6 +92,8 @@ SG4: Interpret the results of the exploratory data analysis.
    c. Provide appropriate Alt Text.
    d. Check the readability and appearance of the plot.
    e. Ensure that the visualization follows principles of discriminability and inclusive design.
+   f. Use horizontal boxplots to avoid overlapping crime type labels.
+   g. Use the same scale for all seven crime types to compare their crime rates.
 
 4. Interpret the results.
    a. Compare the center and spread of crime rates across crime types.
@@ -107,3 +109,25 @@ SG4: Interpret the results of the exploratory data analysis.
    a. Have the code and analysis reviewed by a team member.
    b. Address feedback and improve the work.
    c. Polish the code, table, plot, and narrative.
+   
+## Improvements and Polishing
+
+### Data Tidying and Cleaning
+
+a. Checked the original and tidy data frames using str and dim.
+b. Checked for missing values, duplicate observations, and invalid values.
+c. Documented the missing years from 2017 to 2020 without replacing them with estimated values.
+d. Removed View from the QMD file to avoid rendering issues.
+
+### Exploratory Data Analysis
+
+a. Excluded the two aggregate crime categories to focus on seven specific crime types.
+b. Used horizontal boxplots to make the crime type labels easier to read.
+c. Used the same scale for all crime types to compare their crime rates.
+d. Used the descriptive statistics table to examine crime types whose boxplots are difficult to see.
+e. Added table and figure captions, Alt Text, and cross-references in the QMD file.
+
+### Code Review
+
+Reviewer: Pending.
+Feedback and further improvements will be documented after the code review.
