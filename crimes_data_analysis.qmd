@@ -77,7 +77,7 @@ We mainly use the Tidyverse coding paradigm, with pipes that separate the work i
 
 ```{r}
 #| label: fig-crime-trends
-#| fig-cap: "National offense counts for seven crime types. Lines are broken where years are missing. Each panel has its own vertical scale."
+#| fig-cap: "National offense counts for seven crime types. Each panel has its own vertical scale."
 #| fig-alt: "Seven line graphs showing annual U.S. offense counts over time, one for each crime type."
 #| fig-width: 6.5
 #| fig-height: 8
@@ -111,7 +111,23 @@ There are limitations. First, data for 2017 through 2020 are missing, so we cann
 
 ### Descriptive Statistics
 
-I wanted to look into why there was a surge in specific types of crimes while the majority were on a decline. I specifically took a look at rape cases and compared it to the population to get the rate of rape cases too see if a population growth was an underlying reasoning for the surge.
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary of annual reported offenses by crime type, available years only."
+
+trendsLong |>
+  group_by(crime) |>
+  summarize(Mean = mean(count), Median = median(count),
+            Minimum = min(count), Maximum = max(count)) |>
+  kable(digits = 0, format.args = list(big.mark = ","),
+        col.names = c("Crime", "Mean", "Median", "Minimum", "Maximum"))
+```
+
+@tbl-summary shows that the crime types differ greatly in size, with larceny far more common than homicide. The gap between each minimum and maximum shows how much each crime has varied, which is why the panels in @fig-crime-trends use separate scales.
+
+## A Deeper Dive
+
+I wanted to look into why there was a surge in specific types of crimes while the majority were on a decline. I took a look at rape cases and compared it to the population to get the rate of rape cases too see if a population growth was an underlying reasoning for the surge.
 
 ```{r}
 #| label: rape-cases-to-population
@@ -130,7 +146,7 @@ rapeTable |>
         format.args = list(big.mark = ","))
 ```
 
-When looking at the table, there is actually a growth in the rate of cases between 2010 and 2025. Below, in @fig-rape-rate, you can see how there is indeed a rate increase, and population was not the reason there was an increase in rape cases, even with some years missing.
+When looking at the table, there is actually a growth in the rate of cases between 2010 and 2025. Below, in @fig-rape-rate, you can see how there is indeed a rate increase, and population was not the reason there was an increase in rape cases, even with some years missing. The vertical axis shows the rate falling from 42.8 per 100,000 in 1992 to 27.0 in 2011. The steep slope from 2012 to 2013 marks a sharp rise to 35.9. The rate was 42.4 in 2021, then declined to 34.5 in 2025. This begs the question, what happened to make an increase? was the crime being committed more often then, or did something happen to cause the change? 
 
 ```{r}
 #| label: fig-rape-rate
@@ -148,6 +164,8 @@ rapeTable |>
   theme_minimal()
   
 ```
+
+Events of 2013 give us an explanation as to why this is the case. The FBI announced a broadened definition of rape in January 2012 and implemented it in Uniform Crime Reporting crime statistics starting in January 2013. Naturally, with a broadened definition, you will see an increase in the rates of rape crimes simply because more acts are considered rape. 
 
 ## FAIR Principles
 
