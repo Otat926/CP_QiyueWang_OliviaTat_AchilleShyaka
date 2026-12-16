@@ -1,0 +1,295 @@
+---
+title: "Exploratory Data Analysis of Crime Types"
+author: "Qiyue Wang"
+format: pdf
+bibliography: CrimeTypes_References_QW.bib
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Load the packages required for the Crime Types analysis.
+library(tidyverse)
+library(jsonlite)
+library(knitr)
+```
+
+
+## Introduction
+
+## Data Provenance
+
+The Crime Types dataset was obtained from @opencrime as a JSON file named crime-types.json. The original data come from the Federal Bureau of Investigation's (FBI) Uniform Crime Reporting (UCR) Program, which collects crime information from law enforcement agencies across the United States. The data are collected to provide information about the frequency and distribution of crime and to support public safety research and policy decisions[@fbi].
+
+The dataset contains national-level crime counts and rates for nine crime categories in the United States from 1979 to 2024; however, data for the years 2017 through 2020 are missing. According to @opencrime, this gap is due to changes in crime reporting methodologies. The available data were processed and published by OpenCrime based on information from the FBI’s Crime Data Explorer.
+
+In my research, I focus on seven specific crime types to explore the variations in their historical crime rate distributions.
+
+
+```{r}
+#| label: import-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Import the Crime Types data using a relative path.
+crimeTypesRaw <- fromJSON(txt = "crime-types.json")
+
+# Examine the structure and dimensions of the original data.
+str(crimeTypesRaw)
+dim(crimeTypesRaw)
+```
+
+
+```{r}
+#| label: tidy-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Retain the crime names and historical records needed for analysis.
+crimeTypesSelected <- crimeTypesRaw |>
+  select(name, nationalHistory)
+
+# Check the dimensions after selecting the variables.
+dim(crimeTypesSelected)
+
+# Examine the historical records for the first crime type.
+crimeTypesSelected$nationalHistory[[1]]
+
+# Extract historical records and retain the corresponding crime name.
+crimeTypesList <- sapply(
+  1:9,
+  function(i) {
+    crimeTypesSelected$nationalHistory[[i]] |>
+      mutate(name = crimeTypesSelected$name[i])
+  },
+  simplify = FALSE
+)
+
+# Combine the historical records into one tidy data frame.
+crimeTypesTidy <- bind_rows(crimeTypesList) |>
+  rename(crime_type = name) |>
+  select(crime_type, year, count, rate)
+
+# Check the results and structure of the tidied data.
+dim(crimeTypesTidy)
+str(crimeTypesTidy)
+```
+
+
+```{r}
+#| label: check-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Check whether the tidied data contain missing values.
+sum(is.na(crimeTypesTidy))
+
+# Check whether each crime type and year has only one record.
+crimeTypesTidy |>
+  count(crime_type, year) |>
+  filter(n > 1)
+
+# Check for invalid years, crime counts, and crime rates.
+summary(crimeTypesTidy)
+
+# Check the number of historical records for each crime type.
+crimeTypesTidy |>
+  count(crime_type)
+
+# Check the number of crime types recorded in each year.
+crimeTypesTidy |>
+  count(year)
+
+# No missing values or duplicate observations were found.
+# Crime counts and rates are non-negative.
+# Each crime type contains 42 annual records.
+# Records from 2017 to 2020 are unavailable in the dataset.
+# No additional cleaning is needed for the available records.
+```
+
+
+```{r}
+#| label: filter-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Exclude aggregate crime categories to compare specific crime types.
+crimeTypesAnalysis <- crimeTypesTidy |>
+  filter(crime_type != "Violent Crime" &
+           crime_type != "Property Crime")
+
+# Verify the dimensions and the number of records for each crime type.
+dim(crimeTypesAnalysis)
+
+crimeTypesAnalysis |>
+  count(crime_type)
+```
+
+
+## Case and Case Attributes
+
+In the tidy dataset, each case represents the annual record of a specific crime category in the United States, rather than an individual crime incident or victim. The tidy dataset contains nine crime categories and a total of `r nrow(crimeTypesTidy)` cases, with 42 annual records for each crime category.
+
+Each case contains information about the corresponding crime type and year, as well as the estimated national crime count and annual crime rate. The crime rate is measured as the number of offenses per 100,000 people. Crime type is a categorical attribute, while crime count and crime rate are quantitative attributes. Year is a temporal attribute that identifies when each observation was recorded.
+
+The original historical records were nested within each crime category. During data wrangling, these historical records were combined into a single tidy data frame while retaining the corresponding crime category name for each annual record.
+
+This analysis excludes Violent Crime and Property Crime because they are aggregate categories that contain multiple specific crime types. The filtered analysis data frame contains `r nrow(crimeTypesAnalysis)` cases and `r ncol(crimeTypesAnalysis)` variables. We use crime rate as the primary quantitative attribute for analysis because it accounts for changes in population size across different years.
+
+## FAIR and CARE Principles
+
+### FAIR Principles
+Findable: The Crime Types dataset is available via the OpenCrime downloads page which details the dataset and where the original data came from. However, a persistent identifier such as a DOI has not been identified.
+
+Accessible: The dataset is publicly available and can be downloaded without an account or payment.
+
+Interoperable: The dataset is in JSON format and can be imported into R or other programming languages.But we can't directly use the original data for our analysis, so we need to tidy the data first.
+
+Reusable: OpenCrime provides information about the original data source and allows others to reuse the data. However, anyone wanting to use this dataset to look at changes in the crime rate needs to take account of the missing data from 2017 to 2020.
+
+### CARE Principles
+Collective Benefit: I believe that having this type of information on crime available to the public will allow for a better understanding by both researchers and the public of what is happening with various crimes in the US. This may also assist the government in seeing areas where more focus is needed. The data is based on the nation and therefore does not necessarily represent each individual community.
+
+Authority to Control: Although anyone can access and use this dataset, I couldn't  find information about whether Indigenous communities have control over data related to them. So, I can't determine whether this dataset fully meets this principle.
+
+Responsibility: We need to make sure that when using this dataset we state clearly where the information comes from and what limitations they have. For example, our dataset is missing records from 2017 to 2020, so we shouldn't ignore this issue when analyzing changes in crime rates over time. We should also avoid making conclusions that are not supported by enough data. 
+
+Ethics: The data we use only contain annual national crime counts and crime rates and do not include personal information about victims or offenders. Therefore I think the privacy issues around this data set are minimal. However some crimes aren’t reported and the definition of what constitutes a crime can vary between years. This could impact on our findings so needs to be taken into account.
+
+
+Overall, the dataset supports many aspects of the FAIR principles. Whether it fully satisfies the CARE principles is more difficult to determine from the available documentation.
+
+## Data Analysis and Coding Paradigms
+Our analysis uses the Exploratory Data Analysis (EDA) paradigm because we want to explore the differences in crime rates across different crime types rather than test a specific hypothesis.We will use descriptive stats and a box plot to see what the distribution looks like.
+
+For our coding paradigm we mainly use the Tidyverse approach which allows us to take our code and put it into different steps using pipes which makes the code much more readable and easy to follow. We also use some Base R functions for organizing and checking the data, and the jsonlite package for importing the JSON file.
+
+\newpage
+
+## Exploratory Data Analysis
+
+### Descriptive Statistics
+To compare the crime rates of seven different crime types, I calculated the number of observations, minimum, first quartile, median, third quartile, maximum, mean, and standard deviation for each crime type.
+
+```{r}
+#| label: summarize-crime-types
+#| include: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Calculate descriptive statistics of annual crime rates by crime type.
+crimeTypesStats <- crimeTypesAnalysis |>
+  group_by(crime_type) |>
+  summarize(
+    N = n(),
+    Min = min(rate),
+    Q1 = quantile(rate, probs = 0.25),
+    Median = median(rate),
+    Q3 = quantile(rate, probs = 0.75),
+    Max = max(rate),
+    Mean = mean(rate),
+    SD = sd(rate)
+  )
+
+# Verify the dimensions of the descriptive statistics table.
+dim(crimeTypesStats)
+```
+
+
+```{r}
+#| label: tbl-crime-stats
+#| tbl-cap: "Descriptive statistics of annual U.S. crime rates by crime type (1979–2024, excluding 2017–2020). Crime rates are measured in offenses per 100,000 people."
+#| echo: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Display the descriptive statistics in a professional table.
+crimeTypesStats |>
+  kable(digits = 2)
+```
+
+
+As shown in @tbl-crime-stats, each crime type has 42 annual observations. Larceny-Theft has the highest mean crime rate of `r round(max(crimeTypesStats$Mean), 2)` offenses per 100,000 people, followed by Burglary with a mean of `r round(crimeTypesStats$Mean[crimeTypesStats$crime_type == "Burglary"], 2)`. Murder and Nonnegligent Manslaughter has the lowest mean crime rate of `r round(min(crimeTypesStats$Mean), 2)`.
+
+Larceny-Theft also has the largest standard deviation of `r round(max(crimeTypesStats$SD), 2)`, while Murder and Nonnegligent Manslaughter has the smallest standard deviation of `r round(min(crimeTypesStats$SD), 2)`. This shows that the annual crime rates of Larceny-Theft vary more in absolute terms than those of the other crime types.
+
+### Distribution of Crime Rates
+I created a horizontal boxplot to compare the distributions of crime rates across the seven crime types.
+
+```{r}
+#| label: fig-crime-boxplot
+#| fig-cap: "Distribution of annual U.S. crime rates across seven crime types from 1979 to 2024, excluding 2017–2020."
+#| fig-alt: "Seven horizontal boxplots comparing annual crime rates. Larceny-Theft has the highest median and widest interquartile range, followed by Burglary. Rape and Murder have much lower rates."
+#| fig-width: 9
+#| fig-height: 5.5
+#| fig-pos: "H"
+#| echo: false
+
+# Lead Author: Qiyue Wang
+# Reviewer: Pending
+
+# Compare the distributions of annual crime rates across crime types.
+# Use a common scale to compare crime rates across crime types.
+# Use horizontal boxplots to avoid overlapping crime type labels.
+# Smaller distributions can be examined using the statistics table.
+ggplot(
+  data = crimeTypesAnalysis,
+  mapping = aes(x = rate, y = crime_type)
+) +
+  geom_boxplot() +
+  labs(
+    title = "Distribution of U.S. Crime Rates by Crime Type",
+    x = "Crime Rate (per 100,000 people)",
+    y = "Crime Type"
+  )
+```
+
+The horizontal positions of the boxes show differences in crime rates, while the lengths of the boxes show differences in the interquartile ranges.
+
+As shown in @fig-crime-boxplot, Larceny-Theft has the highest median crime rate and the widest interquartile range, followed by Burglary. This is consistent with the results from @tbl-crime-stats.
+
+The distributions of Motor Vehicle Theft and Aggravated Assault overlap, while Larceny-Theft generally has much higher crime rates than the other crime types.
+
+As all the 7 crimes have the same scale the distribution for rape and murder and non-negligent manslaughter is hard to see. But I am still able to use the descriptive stats table to get an idea of the distribution.
+
+## Discussion
+Based on my analysis, I found that the distributions of crime rates are quite different across crime types. Larceny-Theft and Burglary generally have higher crime rates and greater absolute variability than most of the other crime types.
+
+Maybe the reason is because different types of crime are impacted by different social and economic issues but we do not have enough information at this point to say why the differences exist.
+
+There are also some limitations in this analysis. First, the dataset is missing records from 2017 to 2020. Second, the data only show national crime rates, so we cannot use them to understand differences between states or communities. Third, the boxplot shows the distribution of annual crime rates but does not show how crime rates change over time.
+
+For future research, I would like to see if there is a difference in the changes in crime rate by type of crime. Also, I would like to compare crime rates across different states and see if factors such as unemployment and income are associated with these differences.
+
+## References
+
+::: {#refs}
+:::
+
+## GenAI Usage Appendix
+
+I do not use GenAI in my part.
+
+## Code Appendix
+
+```{r, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
+```
+
