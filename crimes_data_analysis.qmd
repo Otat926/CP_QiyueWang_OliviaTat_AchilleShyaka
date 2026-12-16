@@ -80,7 +80,7 @@ We mainly use the Tidyverse coding paradigm, with pipes that separate the work i
 #| fig-cap: "National offense counts for seven crime types. Each panel has its own vertical scale."
 #| fig-alt: "Seven line graphs showing annual U.S. offense counts over time, one for each crime type."
 #| fig-width: 6.5
-#| fig-height: 8
+#| fig-height: 6.5
 
 crimeCols <- c("homicide", "rape", "robbery", "aggravatedAssault",
                 "burglary", "larceny", "motorVehicleTheft")
