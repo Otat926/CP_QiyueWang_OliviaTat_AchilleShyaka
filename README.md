@@ -1,28 +1,52 @@
-# Project Title
+# Exploratory Data Analysis of U.S. Crime Over the Years
 
-This repo contains our different analysis on data from the open crime webpage. We will be analyzing crime data specifically in the USA in our only unique ways to show what different elements have led to the increase in crime in the US.
+This repo contains our different analysis on data from the open crime webpage. The national U.S. crime data from 1979 to 2024 (2017–2020 are missing from the dataset). We will be analyzing crime data specifically in the USA in our only unique ways to show what different elements have led to the increase in crime in the US.
 
 ## Overview
 
-Expand on those introductory sentences with a brief but informative description of your project's purpose and goals. This section should help visitors decide whether they should dig deeper into your repo/project.
+We wanted to figure out how do the distributions of annual crime rates differ across seven crime types. We do not identify causes of crime, we just look at the crime cases and rates over the years. 
 
-### Interesting Insight (Optional)
-
-This is optional but highly recommended. You'll include one interesting insight from your project as part of the README. This insight is most effective when you include a visual. Keep in mind that this visual must be included as an image file (e.g., JPG, PNG, etc.). You can export plots created with `{ggplot2}` by using the function `ggsave`.
+### Interesting Insight
 
 ## Data Sources and Acknowledgements
 
-Be sure to list where you got any data used within the project. Be sure to acknowledge any one whose work or elements you're drawing upon.
+The file crime-types.json was downloaded from [OpenCrime] (https://www.opencrime.us/) under their download website (https://www.opencrime.us/downloads) in Decemberof 2026. OpenCrime processed it from the FBI Uniform Crime Reporting (UCR) Program data available through the Crime Data Explorer.
 
 ## Current Plan
+Please refer to the full data tidying and analysis steps are in the CrimeType Plan (v1.1) for all deails.
 
-Provide some information about what you intend to do with the project. You can additionally refer the visitor to your detailed plan document.
+Main Goal:
+To compare U.S. crime rates in R, following a four-part workflow: tidy the raw dataset, filter and summarize the crime types we want to compare, plot a clean comparison graphic, and interpret the story behind the numbers.
+
+1. Tidy the Data in R
+Turn raw records into a clean table where every row is one observation and every column is one variable.
+
+2. Filter, Group, and Summarize
+Narrowing our data, depending on what we are trying to analyze, to comparable categories and summarize it. This will be dependent on how each of us create our data visualizations and tables. 
+
+3. Build a Clear Comparison Visualization
+Choose a chart type that makes comparisons accurate.
+
+4. Interpret and Tell the Story
+We will explain contexts and connect patterns back to our research question, noting the changes or missing years.
+
+5. Review & polish:
+the plan will be updated if needed, and we will be cleaning up the code, visuals, and writing throughout the project. 
 
 ## Repo Structure
 
-Use this section to explain the structure of your repo. This should help visitors quickly figure out where they should look to find certain elements. Further, you can use this space to highlight and briefly explain important/key files in the repo.
-
+-WiP_Presentation (work in progress presentation) 
+-.gitignore
+-.lintr
+-MLA9.csl
+-Project_Checklist.md
+-Project_Context.pdf
+-README.md
+-apa7.csl
+-linting_script.R
+-national-trends.json
 
 ## Authors
-
-Give information about who are the authors of the project and how people can get in touch if they have questions.
+Qiyue W: email at
+Olivia T: email at oct5030@psu.edu
+Achille S: 
