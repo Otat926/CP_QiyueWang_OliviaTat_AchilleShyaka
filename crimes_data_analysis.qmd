@@ -167,6 +167,10 @@ rapeTable |>
 
 Events of 2013 give us an explanation as to why this is the case. The FBI announced a broadened definition of rape in January 2012 and implemented it in Uniform Crime Reporting crime statistics starting in January 2013. Naturally, with a broadened definition, you will see an increase in the rates of rape crimes simply because more acts are considered rape. 
 
+## Data Provenance
+
+Data sets used are from opencrime. The original data come from the FBI's Crime Data Explorer. The analysis in this report uses the National Trends data, national-trends.json. Issue about this data set, however, the national statistics for 2017 through 2020 are missing. Acording to, opencrime, this gap is due to changes in crime reporting methodologies. The available data were processed and published by OpenCrime based on information from the FBI’s Crime Data Explorer.
+
 ## FAIR Principles
 
 Find-able: The data sets are listed on the OpenCrime downloads page. We have not identified a persistent identifier such as a DOI.
