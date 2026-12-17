@@ -302,6 +302,292 @@ Here we analyse the evolution of national crime rates between 1979 and 2025. Rat
 ### National crime rates differences
 ```{r}
 
+---
+title: "Exploratory Data Analysis of U.S. Crime Over the Years"
+author: "Olivia Tat"
+format: pdf
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-crime-trends
+#| include: false
+
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+# Load the packages required for the crime trends analysis.
+library(tidyverse)
+library(jsonlite)
+library(knitr)
+```
+
+## Introduction
+
+Our group is interested in the fluctuations of crime in the US over time and whether different types of crime follow different trends. Crime statistics are publicly available, easy to access, rich in content, and relatively reliable in source. We wonder, how have crime patterns in the USA shifted over time, and do specific types of crime have a trend?
+
+## Data Provenance
+
+Data sets used are from opencrime. The original data come from the FBI's Crime Data Explorer. The analysis in this report uses the National Trends data, national-trends.json. Issue about this data set, however, the national statistics for 2017 through 2020 are missing. Acording to, opencrime, this gap is due to changes in crime reporting methodologies. The available data were processed and published by OpenCrime based on information from the FBI’s Crime Data Explorer.
+
+```{r}
+#| label: import-crime-trends
+#| include: false
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+# Import the National Trends data using a relative path.
+crimeTrends <- fromJSON("national-trends.json")
+```
+
+```{r}
+#| label: tidy-crime-trends
+#| include: false
+
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+# Select seven crime types.
+crimeCols <- c("homicide", "rape", "robbery", "aggravatedAssault",
+                "burglary", "larceny", "motorVehicleTheft")
+
+# Reshape to one row per crime type per year.
+trendsLong <- crimeTrends |>
+  select(year, all_of(crimeCols)) |>
+  pivot_longer(cols = all_of(crimeCols),
+    names_to = "crime",
+    values_to = "count"
+  ) |>
+  filter(!is.na(count)) |>
+  mutate(period = if_else(year < 2017, "Before gap", "After gap"))
+```
+
+## Case and Case Attributes
+
+Each case is the annual national record for one crime type, not an individual incident or victim. Crime type is a categorical attribute and the number of offenses is a quantitative attribute.
+
+## Data Analysis and Coding Paradigms
+
+The Exploratory Data Analysis (EDA) paradigm used helped explore how crime patterns have changed rather than test a specific hypothesis. We use descriptive statistics and line graphs.
+
+We mainly use the Tidyverse coding paradigm, with pipes that separate the work into readable steps, and the jsonlite package to import the data.
+
+## Exploratory Data Analysis
+
+### Trends Over Time
+
+```{r}
+#| label: fig-crime-trends
+#| fig-cap: "National offense counts for seven crime types. Each panel has its own vertical scale."
+#| fig-alt: "Seven line graphs showing annual U.S. offense counts over time, one for each crime type."
+#| fig-width: 6.5
+#| fig-height: 8
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+crimeCols <- c("homicide", "rape", "robbery", "aggravatedAssault",
+                "burglary", "larceny", "motorVehicleTheft")
+
+trendsLong <- crimeTrends |>
+  select(year, all_of(crimeCols)) |>
+  pivot_longer(cols = all_of(crimeCols),
+               names_to = "crime",
+               values_to = "count")
+
+ggplot(trendsLong, aes(x = year, y = count)) +
+  geom_line(color = "blue", linewidth = 1) +
+  facet_wrap(~ crime, scales = "free_y") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(title = "National Crime Trends by Type",
+       x = "Year",
+       y = "Number of offenses") +
+  theme_minimal()
+```
+
+As shown in @fig-crime-trends, most of the crime types peaked around the 1990s, but most have fallen substantially since, with homicide and rape as exceptions. There is a major spike in homicides in the 2020s, followed by a significant drop, and rape declined in the 1990s but surged shrtly after.
+
+## Discussion
+
+Our exploration tells us that not all crime types followed the same trend. Most have declined over the long term, while homicide and rape show different patterns.
+
+There are limitations. First, data for 2017 through 2020 are missing, so we cannot see what happened in those years. Second, the graphs show counts, which do not adjust for population growth. Third, the FBI broadened its definition of rape in 2013, so part of the later increase may reflect that change. Fourth, national data cannot show differences between states or communities.
+
+### Descriptive Statistics
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary of annual reported offenses by crime type, available years only."
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+# Summarize the typical value and range of each crime type.
+trendsLong |>
+  group_by(crime) |>
+  summarize(Mean = mean(count), Median = median(count),
+            Minimum = min(count), Maximum = max(count)) |>
+  kable(digits = 0, format.args = list(big.mark = ","),
+        col.names = c("Crime", "Mean", "Median", "Minimum", "Maximum"))
+```
+
+@tbl-summary shows that the crime types differ greatly in size, with larceny far more common than homicide. The gap between each minimum and maximum shows how much each crime has varied, which is why the panels in @fig-crime-trends use separate scales.
+
+## A Deeper Dive
+
+I wanted to look into why there was a surge in specific types of crimes while the majority were on a decline. I took a look at rape cases and compared it to the population to get the rate of rape cases too see if a population growth was an underlying reasoning for the surge.
+
+```{r}
+#| label: rape-cases-to-population
+#| tbl-cap: "U.S. rape cases, population, and rate per 100,000 people, 1990–2025 (data for 2017–2020 are unavailable)."
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+# A table of rape counts, population, and rate per 100,000 people.
+rapeTable <- crimeTrends |>
+select(Year = year, Population = population, `Rape Cases` = rape) |>
+  filter(Year >= 1990, Year <= 2025, !is.na(`Rape Cases`)) |>
+  mutate(`Rate per 100,000` = `Rape Cases` / Population * 100000) |>
+  arrange(Year) |>
+  mutate(Year = as.character(Year))
+
+rapeTable |>
+  kable(digits = c(0, 0, 0, 2),
+        format.args = list(big.mark = ","))
+```
+
+When looking at the table, there is actually a growth in the rate of cases between 2010 and 2025. Below, in @fig-rape-rate, you can see how there is indeed a rate increase, and population was not the reason there was an increase in rape cases, even with some years missing. The vertical axis shows the rate falling from 42.8 per 100,000 in 1992 to 27.0 in 2011. The steep slope from 2012 to 2013 marks a sharp rise to 35.9. The rate was 42.4 in 2021, then declined to 34.5 in 2025. This begs the question, what happened to make an increase? was the crime being committed more often then, or did something happen to cause the change? 
+
+```{r}
+#| label: fig-rape-rate
+#| fig-cap: "U.S. rape rate per 100,000 people, 1990–2025. Data for 2017–2020 are unavailable."
+#| fig-alt: "Line graph of the annual U.S. rape rate per 100,000 people, with a break for 2017 to 2020."
+# Lead Author: Olivia Tat
+# Reviewer: Pending
+
+rapeTable |>
+  mutate(Year = as.numeric(Year)) |>
+  ggplot(aes(x = Year, y = `Rate per 100,000`, group = Year < 2017)) +
+  geom_line(color = "blue", linewidth = 1) +
+  geom_point(color = "blue") +
+  labs(title = "U.S. Rape Rate Over Time",
+       x = "Year",
+       y = "Rapes per 100,000 people") +
+  theme_minimal()
+  
+```
+
+Events of 2013 give us a possible explanation as to why this is the case. The FBI announced a broadened definition of rape in January 2012 and implemented it in Uniform Crime Reporting crime statistics starting in January 2013. This lines up with @fig-rape-rate shows a sharp rise from 2012 to 2013. Naturally, with a broadened definition, you will see an increase in the rates of rape crimes simply because more acts are considered rape. The change may explain part of the increase, but other factors, such as changes in reporting, may also contribute. This exploratory analysis cannot determine the cause.
+
+
+## National Crime Trends related to Population
+Adding on to the analysis of crime counts, this new section will explore the crime rate per 100,000 people to see how the population has changed.
+### Statistics for crime rates
+```{r}
+
+#| label: tbl-national-crime-rates
+#| tbl-cap: "Descriptive statistics of yearly crime rates per 100,000 people, 1979–2025."
+
+# Lead Author: Achille Shyaka
+# Reviewer: Pending
+
+crime_rates <- crimeTrends |>
+  pivot_longer(
+    cols = all_of(crimeCols),
+    names_to = "crime_type",
+    values_to = "crime_count"
+  ) |>
+  mutate(rate = crime_count / population * 100000)
+
+crime_rates |>
+  group_by(crime_type) |>
+  summarise(
+    Minimum = min(rate),
+    Median = median(rate),
+    Mean = mean(rate),
+    Maximum = max(rate),
+    SD = sd(rate),
+    .groups = "drop"
+  ) |>
+  kable(digits = 2, col.names = c("Crime Type", "Minimum", "Median",
+                "Mean", "Maximum", "SD"))
+
+```
+@tbl-national-crime-rates Larceny recorded the highest mean number of crimes per 100,000 people (2,465.06) and homicide the smallest (6.88). Both larceny and burglary also exhibited the largest standard deviations – showing that there was greater variability in their yearly crime rates. Accounting for population size enables more useful year on year comparisons to be made despite fluctuations in the size of the U.S. population.
+
+### Change in Crime Rates (Percent)
+
+```{r}
+
+#| label: fig-national-crime-change
+#| fig-cap: "Change in Crime Rates (Percent) national 1979-2025"
+
+# Lead Author: Achille Shyaka
+# Reviewer: Pending
+
+crime_change <- crime_rates |>
+  filter(year %in% c(1979, 2025)) |>
+  select(crime_type, year, rate) |>
+  pivot_wider(
+    names_from = year,
+    values_from = rate,
+    names_prefix = "year_"
+  ) |>
+  mutate(
+    percent_change = 
+      (year_2025 - year_1979) / year_1979 * 100
+  )
+
+ggplot(crime_change,
+       aes(x = reorder(crime_type, percent_change),
+           y = percent_change)) +
+  geom_col(fill = "steelblue") +
+  geom_hline(yintercept = 0) +
+  coord_flip() +
+  scale_x_discrete(labels = c(
+    aggravatedAssault = "Aggravated Assault",
+    motorVehicleTheft = "Motor Vehicle Theft",
+    homicide = "Homicide",
+    rape = "Rape",
+    robbery = "Robbery",
+    burglary = "Burglary",
+    larceny = "Larceny"
+  )) +
+  labs(
+    title = "Change in National Crime Rates",
+    subtitle = "Comparison between 1979 and 2025",
+    x = "Crime Type",
+    y = "Percentage Change (%)",
+    caption = "Source: OpenCrime"
+  ) +
+  theme_minimal()
+
+```
+
+
+
+## FAIR Principles
+
+Find-able: The data sets are listed on the OpenCrime downloads page. We have not identified a persistent identifier such as a DOI.
+
+Accessible: The data sets are publicly available and easy to download.
+
+Inter-operable: The National Trends data are in JSON format, which R and other programming languages can read.
+
+Reusable: The original source is identified as the FBI Crime Data Explorer. Anyone reusing the data to study trends needs to account for the missing years.
+
+## CARE Principles
+
+Collective Benefit: Public crime data can help researchers and communities understand how crime has changed. National totals do not represent or target any individual community.
+
+Authority to Control:There is no information about whether affected communities, have control over data about them.
+
+Responsibility: When using the data, there is a need to state where the data come from and what its limitations are to avoid conclusions the data cannot support.
+
+Ethics: The national counts used here do not identify individuals. However, the data still needs to be handles with care as to ensure it is used ethically. Unreported crimes and changing crime definitions can also affect results.
+
+
 #| label: tbl-national-crime-comparison
 #| tbl-cap: "National crime rates per 100,000 people in 1979 and 2025."
 
