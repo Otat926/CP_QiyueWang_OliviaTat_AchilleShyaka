@@ -47,6 +47,6 @@ the plan will be updated if needed, and we will be cleaning up the code, visuals
 -national-trends.json
 
 ## Authors
-Qiyue W: email at
+Qiyue W: email at qfw5146@psu.edu
 Olivia T: email at oct5030@psu.edu
 Achille S: 
