@@ -1,16 +1,14 @@
 # Exploratory Data Analysis of U.S. Crime Over the Years
 
-This repo contains our different analysis on data from the open crime webpage. The national U.S. crime data from 1979 to 2024 (2017–2020 are missing from the dataset). We will be analyzing crime data specifically in the USA in our only unique ways to show what different elements have led to the increase in crime in the US.
+This repo contains our different analysis on data from the open crime webpage. The national U.S. crime data from 1979 to 2024 (2017–2020 are missing from the dataset). We will be analyzing crime data specifically in the USA in our unique ways to show the different information we can learn about crime in the US.
 
 ## Overview
 
-We wanted to figure out how do the distributions of annual crime rates differ across seven crime types. We do not identify causes of crime, we just look at the crime cases and rates over the years. 
-
-### Interesting Insight
+We each dive into the crimes in the US in various way. We look at various topics such as changes over time or distributions of various crimes, and we explore what we can learn about crimes from our respective tables and graphs. We do not identify causes of crime, we just look at the crime cases and rates over the years. 
 
 ## Data Sources and Acknowledgements
 
-The file crime-types.json was downloaded from [OpenCrime] (https://www.opencrime.us/) under their download website (https://www.opencrime.us/downloads) in Decemberof 2026. OpenCrime processed it from the FBI Uniform Crime Reporting (UCR) Program data available through the Crime Data Explorer.
+The files we used were downloaded from [OpenCrime] (https://www.opencrime.us/) under their download website (https://www.opencrime.us/downloads) in December of 2026. OpenCrime processed it from the FBI Uniform Crime Reporting (UCR) Program data available through the Crime Data Explorer.
 
 ## Current Plan
 Please refer to the full data tidying and analysis steps are in the CrimeType Plan (v1.1) for all deails.
@@ -43,6 +41,7 @@ the plan will be updated if needed, and we will be cleaning up the code, visuals
 -Project_Context.pdf
 -README.md
 -apa7.csl
+-crimes_data_analysis.qmd
 -linting_script.R
 -national-trends.json
 
