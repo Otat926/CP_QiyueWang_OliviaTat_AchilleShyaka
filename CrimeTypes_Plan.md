@@ -1,4 +1,4 @@
-# CrimeType Plan, v1.1
+# CrimeType Plan, v1.2
 
 Author: Qiyue Wang
 
@@ -18,7 +18,7 @@ SG3: Produce a tidy data frame with 378 rows and 4 columns.
 
 **Verbs:** loading, reading, viewing, checking, piping/composition, selecting, extracting, combining, mutating, renaming, counting.
 
-**Functions and Operators:** library, fromJSON, <-, View, str, |>, select, sapply, function, bind_rows, mutate, rename, dim, summary, is.na, sum, count, filter, $, [], [[]], :, >, =.
+**Functions and Operators:** library, fromJSON, <-, View, str, |>, select, sapply, return, function, bind_rows, mutate, rename, dim, summary, is.na, sum, count, filter, $, [], [[]], :, >, =.
 
 ### Steps
 
@@ -118,6 +118,7 @@ a. Checked the original and tidy data frames using str and dim.
 b. Checked for missing values, duplicate observations, and invalid values.
 c. Documented the missing years from 2017 to 2020 without replacing them with estimated values.
 d. Removed View from the QMD file to avoid rendering issues.
+e. Used lintr to check the code style and added return statement.
 
 ### Exploratory Data Analysis
 
@@ -129,5 +130,13 @@ e. Added table and figure captions, Alt Text, and cross-references in the QMD fi
 
 ### Code Review
 
-Reviewer: Pending.
-Feedback and further improvements will be documented after the code review.
+Reviewer: Olivia Tat and Achille Shyaka
+
+Olivia reviewed my work and found that everything was organized.
+
+Achille reviewed my individual analysis, dataset, plan, and
+Quarto document and provided positive feedback.
+
+Both reviewers approved Pull Request #11, and Achille merged
+the changes into the main branch. No additional changes were
+requested.
