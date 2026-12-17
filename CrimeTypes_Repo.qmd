@@ -14,7 +14,21 @@ execute:
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
+# Group Style Guide:
+# 1. Use meaningful and clear object names in camelCase.
+# 2. Always use <- when assigning values to objects.
+# 3. Use the |> consistently.
+# 4. Use double quotes for strings.
+# 5. Keep indentation and spacing consistent to make the code easy to read.
+# 6. Do not write more than 80 characters on each line of R code.
+# 7. Write out the argument names when needed.
+# 8. Use return() to clearly show what a function returns.
+# 9. Add comments to explain what the code does and why we use it.
+# 10. Use the same coding paradigm within each code chunk.
+# 11. Only use R functions that we have learned in class.
+# 12. Give each code chunk a clear label and include its author and reviewer.
+# 13. Check our code using the rules in the .lintr file.
 
 # Load the packages required for the Crime Types analysis.
 library(tidyverse)
@@ -39,7 +53,7 @@ In my research, I focus on seven specific crime types to explore the variations 
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Import the Crime Types data using a relative path.
 crimeTypesRaw <- fromJSON(txt = "crime-types.json")
@@ -55,7 +69,7 @@ dim(crimeTypesRaw)
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Retain the crime names and historical records needed for analysis.
 crimeTypesSelected <- crimeTypesRaw |>
@@ -71,8 +85,10 @@ crimeTypesSelected$nationalHistory[[1]]
 crimeTypesList <- sapply(
   1:9,
   function(i) {
-    crimeTypesSelected$nationalHistory[[i]] |>
-      mutate(name = crimeTypesSelected$name[i])
+    return(
+      crimeTypesSelected$nationalHistory[[i]] |>
+        mutate(name = crimeTypesSelected$name[i])
+    )
   },
   simplify = FALSE
 )
@@ -93,7 +109,7 @@ str(crimeTypesTidy)
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Check whether the tidied data contain missing values.
 sum(is.na(crimeTypesTidy))
@@ -127,7 +143,7 @@ crimeTypesTidy |>
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Exclude aggregate crime categories to compare specific crime types.
 crimeTypesAnalysis <- crimeTypesTidy |>
@@ -192,7 +208,7 @@ To compare the crime rates of seven different crime types, I calculated the numb
 #| include: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Calculate descriptive statistics of annual crime rates by crime type.
 crimeTypesStats <- crimeTypesAnalysis |>
@@ -215,11 +231,14 @@ dim(crimeTypesStats)
 
 ```{r}
 #| label: tbl-crime-stats
-#| tbl-cap: "Descriptive statistics of annual U.S. crime rates by crime type (1979–2024, excluding 2017–2020). Crime rates are measured in offenses per 100,000 people."
+#| tbl-cap: >-
+#|  Descriptive statistics of annual U.S. crime rates by crime
+#|  type (1979-2024, excluding 2017-2020).
+#|  Crime rates are measured in offenses per 100,000 people.
 #| echo: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Display the descriptive statistics in a professional table.
 crimeTypesStats |>
@@ -236,15 +255,21 @@ I created a horizontal boxplot to compare the distributions of crime rates acros
 
 ```{r}
 #| label: fig-crime-boxplot
-#| fig-cap: "Distribution of annual U.S. crime rates across seven crime types from 1979 to 2024, excluding 2017–2020."
-#| fig-alt: "Seven horizontal boxplots comparing annual crime rates. Larceny-Theft has the highest median and widest interquartile range, followed by Burglary. Rape and Murder have much lower rates."
+#| fig-cap: >-
+#|  Distribution of annual U.S. crime rates across seven crime
+#|  types from 1979 to 2024, excluding 2017-2020.
+#| fig-alt: >-
+#|  Seven horizontal boxplots comparing annual crime rates.
+#|  Larceny-Theft has the highest median and widest interquartile
+#|  range, followed by Burglary. Rape and Murder have much
+#|  lower rates.
 #| fig-width: 9
 #| fig-height: 5.5
 #| fig-pos: "H"
 #| echo: false
 
 # Lead Author: Qiyue Wang
-# Reviewer: Pending
+# Reviewer: Olivia Tat and Achille Shyaka
 
 # Compare the distributions of annual crime rates across crime types.
 # Use a common scale to compare crime rates across crime types.
