@@ -167,6 +167,93 @@ rapeTable |>
 
 Events of 2013 give us an explanation as to why this is the case. The FBI announced a broadened definition of rape in January 2012 and implemented it in Uniform Crime Reporting crime statistics starting in January 2013. Naturally, with a broadened definition, you will see an increase in the rates of rape crimes simply because more acts are considered rape. 
 
+
+## National Crime Trends related to Population
+Adding on to the analysis of crime counts, this new section will explore the crime rate per 100,000 people to see how the population has changed.
+### Statistics for crime rates
+```{r}
+
+#| label: tbl-national-crime-rates
+#| tbl-cap: "Descriptive statistics of yearly crime rates per 100,000 people, 1979–2025."
+
+# Lead Author: Achille Shyaka
+# Reviewer: Pending
+
+crime_rates <- crimeTrends |>
+  pivot_longer(
+    cols = all_of(crimeCols),
+    names_to = "crime_type",
+    values_to = "crime_count"
+  ) |>
+  mutate(rate = crime_count / population * 100000)
+
+crime_rates |>
+  group_by(crime_type) |>
+  summarise(
+    Minimum = min(rate),
+    Median = median(rate),
+    Mean = mean(rate),
+    Maximum = max(rate),
+    SD = sd(rate),
+    .groups = "drop"
+  ) |>
+  kable(digits = 2, col.names = c("Crime Type", "Minimum", "Median",
+                "Mean", "Maximum", "SD"))
+
+```
+@tbl-national-crime-rates Larceny recorded the highest mean number of crimes per 100,000 people (2,465.06) and homicide the smallest (6.88). Both larceny and burglary also exhibited the largest standard deviations – showing that there was greater variability in their yearly crime rates. Accounting for population size enables more useful year on year comparisons to be made despite fluctuations in the size of the U.S. population.
+
+### Change in Crime Rates (Percent)
+
+```{r}
+
+#| label: fig-national-crime-change
+#| fig-cap: "Change in Crime Rates (Percent) national 1979-2025"
+
+# Lead Author: Achille Shyaka
+# Reviewer: Pending
+
+crime_change <- crime_rates |>
+  filter(year %in% c(1979, 2025)) |>
+  select(crime_type, year, rate) |>
+  pivot_wider(
+    names_from = year,
+    values_from = rate,
+    names_prefix = "year_"
+  ) |>
+  mutate(
+    percent_change = 
+      (year_2025 - year_1979) / year_1979 * 100
+  )
+
+ggplot(crime_change,
+       aes(x = reorder(crime_type, percent_change),
+           y = percent_change)) +
+  geom_col(fill = "steelblue") +
+  geom_hline(yintercept = 0) +
+  coord_flip() +
+  scale_x_discrete(labels = c(
+    aggravatedAssault = "Aggravated Assault",
+    motorVehicleTheft = "Motor Vehicle Theft",
+    homicide = "Homicide",
+    rape = "Rape",
+    robbery = "Robbery",
+    burglary = "Burglary",
+    larceny = "Larceny"
+  )) +
+  labs(
+    title = "Change in National Crime Rates",
+    subtitle = "Comparison between 1979 and 2025",
+    x = "Crime Type",
+    y = "Percentage Change (%)",
+    caption = "Source: OpenCrime"
+  ) +
+  theme_minimal()
+
+```
+
+
+
 ## FAIR Principles
 
 Find-able: The data sets are listed on the OpenCrime downloads page. We have not identified a persistent identifier such as a DOI.
