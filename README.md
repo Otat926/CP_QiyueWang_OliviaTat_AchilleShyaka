@@ -48,4 +48,4 @@ the plan will be updated if needed, and we will be cleaning up the code, visuals
 ## Authors
 Qiyue W: email at qfw5146@psu.edu
 Olivia T: email at oct5030@psu.edu
-Achille S: 
+Achille S: email at aks8151@psu.edu
