@@ -1,6 +1,6 @@
 ---
 title: "Exploratory Data Analysis of Crime Types"
-author: "Qiyue Wang"
+author: "Qiyue Wang, Achille Shyaka, Olivia Tat"
 format: pdf
 bibliography: CrimeTypes_References_QW.bib
 execute:
@@ -47,6 +47,7 @@ The dataset contains national-level crime counts and rates for nine crime catego
 
 In my research, I focus on seven specific crime types to explore the variations in their historical crime rate distributions.
 
+Data was obtained from OpenCrime (which accesses data from the FBI’s Crime Data Explorer). It provides 43 years of national level data between 1979 and 2025 – note that data is not available for 2017-20. Population and crime data were provided allowing calculation of crime rates per 100,000 people.
 
 ```{r}
 #| label: import-crime-types
@@ -167,6 +168,8 @@ Each case contains information about the corresponding crime type and year, as w
 The original historical records were nested within each crime category. During data wrangling, these historical records were combined into a single tidy data frame while retaining the corresponding crime category name for each annual record.
 
 This analysis excludes Violent Crime and Property Crime because they are aggregate categories that contain multiple specific crime types. The filtered analysis data frame contains `r nrow(crimeTypesAnalysis)` cases and `r ncol(crimeTypesAnalysis)` variables. We use crime rate as the primary quantitative attribute for analysis because it accounts for changes in population size across different years.
+
+Each record within the National Trends database details a single year's worth of national level crime statistics. Alongside the year and population information, data was provided on the number of crimes committed across seven different types of crime. From these variables crime rates (per 100,000) and percentage changes were calculated.
 
 ## FAIR and CARE Principles
 
@@ -294,8 +297,94 @@ As shown in @fig-crime-boxplot, Larceny-Theft has the highest median crime rate 
 The distributions of Motor Vehicle Theft and Aggravated Assault overlap, while Larceny-Theft generally has much higher crime rates than the other crime types.
 
 As all the 7 crimes have the same scale the distribution for rape and murder and non-negligent manslaughter is hard to see. But I am still able to use the descriptive stats table to get an idea of the distribution.
+### National Crime Trends related to population
+Here we analyse the evolution of national crime rates between 1979 and 2025. Rates are expressed per 100,000 people to adjust for variations in the size of the U.S. population – facilitating useful comparisons across time.
+### National crime rates differences
+```{r}
+
+#| label: tbl-national-crime-comparison
+#| tbl-cap: "National crime rates per 100,000 people in 1979 and 2025."
+
+# Lead Author: Achille Shyaka
+# Reviewer: Olivia, Qiyue
+
+nationalTrends <- fromJSON("national-trends.json")
+
+crimeChange <- nationalTrends |>
+  filter(year %in% c(1979, 2025)) |>
+  pivot_longer(
+    cols = c(homicide, rape, robbery, aggravatedAssault,
+             burglary, larceny, motorVehicleTheft),
+    names_to = "crime_type",
+    values_to = "crime_count"
+  ) |>
+  mutate(rate = crime_count / population * 100000) |>
+  select(crime_type, year, rate) |>
+  pivot_wider(
+    names_from = year,
+    values_from = rate,
+    names_prefix = "year_"
+  ) |>
+  mutate(
+    percent_change = (year_2025 - year_1979) / year_1979 * 100
+  )
+
+crimeChange |>
+  kable(
+    digits = 2,
+    col.names = c("Crime Type", "1979 Rate",
+                  "2025 Rate", "Change (%)")
+  )
+
+```
+Looking at table @tbl-national-crime-comparison, all seven types of crime showed a reduction in crime levels between 1979 and 2025. Burglary saw the greatest fall (87.30%) and robbery came next (77.52%). Rape had the smallest reduction (0.67%). These findings highlight that differentcrime types saw different levels of reduction in crime.
+### Change in Crime Rates (Percent)
+```{r}
+
+#| label: fig-national-crime-change
+#| fig-cap: "Change in Crime Rates (Percent) national 1979-2025."
+#| fig-alt: "Horizontal bar chart showing decreases in all seven national crime rates between 1979 and 2025, with burglary showing the largest decrease and rape the smallest."
+
+# Lead Author: Achille Shyaka
+# Reviewer: Olivia, Qiyue
+
+ggplot(crimeChange,
+       aes(x = reorder(crime_type, percent_change),
+           y = percent_change)) +
+  geom_col(fill = "steelblue") +
+  geom_hline(yintercept = 0) +
+  coord_flip() +
+  scale_x_discrete(labels = c(
+    aggravatedAssault = "Aggravated Assault",
+    motorVehicleTheft = "Motor Vehicle Theft",
+    homicide = "Homicide",
+    rape = "Rape",
+    robbery = "Robbery",
+    burglary = "Burglary",
+    larceny = "Larceny"
+  )) +
+  labs(
+    title = "Change in National Crime Rates",
+    subtitle = "Comparison between 1979 and 2025",
+    x = "Crime Type",
+    y = "Percentage Change (%)",
+    caption = "Source: OpenCrime"
+  ) +
+  theme_minimal()
+
+```
+Figure @fig-national-crime-change shows that burglaries and robberies saw the greatest percentage reductions in crime. Conversely, rape and aggravated assault saw the smallest reductions. Whilst all seven crime rates fell between 1979 and 2025, this does not illustrate changes in crime rates for any intervening years.
+**Long description:** The horizontal bar chart compares
+percentage changes in seven national crime rates between
+1979 and 2025. All seven blue bars extend to the left of
+zero. Burglary decreased by 87.30%, robbery by 77.52%,
+larceny by 61.94%, motor vehicle theft by 60.27%,
+homicide by 57.74%, aggravated assault by 17.59%,
+and rape by 0.67%. The data source is OpenCrime.
+
 
 ## Discussion
+
 Based on my analysis, I found that the distributions of crime rates are quite different across crime types. Larceny-Theft and Burglary generally have higher crime rates and greater absolute variability than most of the other crime types.
 
 Maybe the reason is because different types of crime are impacted by different social and economic issues but we do not have enough information at this point to say why the differences exist.
@@ -304,6 +393,9 @@ There are also some limitations in this analysis. First, the dataset is missing 
 
 For future research, I would like to see if there is a difference in the changes in crime rate by type of crime. Also, I would like to compare crime rates across different states and see if factors such as unemployment and income are associated with these differences.
 
+Analysis (adjusted for population) also showed that for all seven crime types, reported crime rates were lower in 2025 compared to 1979. Different crime types showed different levels of reduction. Further work could explore the socio-economic variables relating to these changes and analyse variations in crime rates between 1979 and 2025.
+## Author Contributions
+Achille Shyaka: Create analysis, data visualization and collected data creating an original draft. I was responsible for exploring and creating an analysis on the national crime trends data set. I also created the table for comparing crimes and the bar chart comparing crimes too.
 ## References
 
 ::: {#refs}
@@ -312,6 +404,19 @@ For future research, I would like to see if there is a difference in the changes
 ## GenAI Usage Appendix
 
 I do not use GenAI in my part.
+### Achille Shyaka
+Tool: OpenAI ChatGPT (-6.2)
+Date: 12/16/2026
+Purpose: Generating the alt text and my long description for both my data visualizations.
+Prompt: Explain the meaning of this bar chart
+
+Alt text generated: "The horizontal bar chart compares percentage changes
+in seven national crime rates between 1979 and 2025.
+All seven blue bars extend to the left of zero.
+Burglary decreased by 87.30%, robbery by 77.52%,
+larceny by 61.94%, motor vehicle theft by 60.27%,
+homicide by 57.74%, aggravated assault by 17.59%,
+and rape by 0.67%. The data source is OpenCrime."
 
 ## Code Appendix
 
